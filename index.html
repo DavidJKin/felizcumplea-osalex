@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALEXA.SYS — BIRTHDAY PROTOCOL</title>
+
+  <!-- Fuentes digitales y display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       🖥️  PANTALLA DE INICIO — BOOT SEQUENCE
+  ══════════════════════════════════════════════ -->
+  <div id="boot-screen" class="boot-screen">
+    <!-- Scanlines overlay -->
+    <div class="scanlines"></div>
+    <!-- Ruido estático -->
+    <div class="static-noise" id="staticNoise"></div>
+
+    <div class="boot-content">
+      <!-- Logo tipo Vox -->
+      <div class="vox-logo" id="voxLogo">
+        <span class="logo-v">V</span><span class="logo-ox">OX</span>
+        <span class="logo-sub">BROADCAST SYSTEMS</span>
+      </div>
+
+      <!-- Barra de carga -->
+      <div class="boot-terminal" id="bootTerminal">
+        <p class="terminal-line" id="tLine1">> INICIANDO SISTEMA...</p>
+        <p class="terminal-line" id="tLine2">> CARGANDO PROTOCOLO DE CUMPLEAÑOS...</p>
+        <p class="terminal-line" id="tLine3">> BUSCANDO: ALEXA.EXE...</p>
+        <p class="terminal-line" id="tLine4">> ENCONTRADO ✓</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+          <span class="progress-text" id="progressText">0%</span>
+        </div>
+      </div>
+
+      <!-- Mensaje de bienvenida -->
+      <div class="welcome-msg" id="welcomeMsg">
+        <span class="glitch-text" data-text="BIENVENIDA ALEXA">BIENVENIDA ALEXA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       🎉  PÁGINA PRINCIPAL
+  ══════════════════════════════════════════════ -->
+  <main id="mainPage" class="main-page hidden">
+
+    <!-- Canvas de partículas (fondo) -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Líneas digitales decorativas -->
+    <div class="digital-lines">
+      <div class="d-line dl-1"></div>
+      <div class="d-line dl-2"></div>
+      <div class="d-line dl-3"></div>
+    </div>
+
+    <!-- Esquinas decorativas estilo HUD -->
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+
+    <!-- ── SECCIÓN HERO ── -->
+    <section class="section hero-section" id="heroSection">
+      <div class="scanlines scanlines-light"></div>
+
+      <!-- Texto principal con glitch -->
+      <div class="hero-text-wrap">
+        <p class="signal-tag">◈ TRANSMISIÓN ACTIVA ◈</p>
+        <h1 class="main-title glitch-text" data-text="🎉 Feliz Cumpleaños 🎉">
+          🎉 Feliz Cumpleaños 🎉
+        </h1>
+        <h2 class="main-name glitch-text" data-text="ALEXA">ALEXA</h2>
+        <p class="hero-sub">— Protocolo especial activado para ti —</p>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator">
+        <span class="si-text">SCROLL</span>
+        <div class="si-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN IMAGEN ── -->
+    <section class="section photo-section" id="photoSection">
+      <div class="section-label">◈ SUJETO IDENTIFICADO ◈</div>
+
+      <div class="photo-wrapper" id="photoWrapper">
+        <!-- Marco animado externo -->
+        <div class="photo-frame-outer">
+          <div class="frame-corner fc-tl"></div>
+          <div class="frame-corner fc-tr"></div>
+          <div class="frame-corner fc-bl"></div>
+          <div class="frame-corner fc-br"></div>
+          <!-- Borde giratorio -->
+          <div class="rotating-ring"></div>
+        </div>
+
+        <!-- Imagen principal -->
+        <!-- 📁 COLOCA TU IMAGEN EN LA CARPETA img/ con el nombre alexa.jpg -->
+        <div class="photo-glitch-wrap">
+          <img
+            src="img/alexa.jpg"
+            alt="Alexa — La cumpleañera"
+            class="alexa-photo"
+            id="alexaPhoto"
+            onerror="this.src='https://placehold.co/400x500/0a0a1a/ff0055?text=ALEXA%0A💖&font=orbitron'"
+          />
+          <!-- Capas de glitch encima de la imagen -->
+          <div class="photo-glitch-layer gl-red"></div>
+          <div class="photo-glitch-layer gl-blue"></div>
+        </div>
+
+        <!-- Datos tipo HUD bajo la imagen -->
+        <div class="photo-hud">
+          <span class="hud-data">ID: ALEXA_001</span>
+          <span class="hud-data hud-status">STATUS: 🎂 BIRTHDAY MODE</span>
+          <span class="hud-data">NIVEL: ∞ INCREÍBLE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN MENSAJES ── -->
+    <section class="section message-section" id="messageSection">
+      <div class="section-label">◈ MENSAJE ENTRANTE ◈</div>
+
+      <div class="message-card" id="messageCard">
+        <div class="msg-header">
+          <span class="msg-from">DE: VOX BROADCAST SYSTEMS</span>
+          <span class="msg-to">PARA: ALEXA ❤</span>
+        </div>
+        <p class="msg-body" id="dynamicMessage">
+          Hoy es tu día Alexa 💖
+        </p>
+        <button class="btn-msg-next" id="btnNextMsg" onclick="nextMessage()">
+          ▶ SIGUIENTE MENSAJE
+        </button>
+      </div>
+    </section>
+
+    <!-- ── CONTROLES INTERACTIVOS ── -->
+    <section class="section controls-section" id="controlsSection">
+      <div class="section-label">◈ PANEL DE CONTROL ◈</div>
+
+      <div class="controls-grid">
+
+        <!-- Botón Modo Fiesta -->
+        <button class="ctrl-btn party-btn" id="partyBtn" onclick="togglePartyMode()">
+          <span class="btn-icon">🎉</span>
+          <span class="btn-label">ACTIVAR MODO FIESTA</span>
+          <div class="btn-glow"></div>
+        </button>
+
+        <!-- Botón Música -->
+        <button class="ctrl-btn music-btn" id="musicBtn" onclick="toggleMusic()">
+          <span class="btn-icon" id="musicIcon">🔇</span>
+          <span class="btn-label" id="musicLabel">REPRODUCIR MÚSICA</span>
+          <div class="btn-glow"></div>
+        </button>
+
+        <!-- Botón Glitch Intenso -->
+        <button class="ctrl-btn glitch-btn" id="glitchBtn" onclick="triggerGlitch()">
+          <span class="btn-icon">⚡</span>
+          <span class="btn-label">INTERFERENCIA MAX</span>
+          <div class="btn-glow"></div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN FOOTER ── -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-logo">VOX<span>.SYS</span></p>
+        <p class="footer-msg">
+          Transmisión dedicada exclusivamente a<br />
+          <strong>ALEXA</strong> — con todo el cariño del universo 💖
+        </p>
+        <p class="footer-copy">
+          © BIRTHDAY PROTOCOL v2.0 — SISTEMA ACTIVO
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ── AUDIO (usa tu propio archivo de música) ── -->
+  <!--
+    📁 COLOCA UN ARCHIVO DE MÚSICA EN: audio/birthday.mp3
+    Si no tienes uno, el botón de música simplemente no sonará.
+  -->
+  <audio id="bgMusic" loop>
+    <source src="audio/birthday.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Audio de glitch (corto, opcional) -->
+  <audio id="glitchSound" src="audio/glitch.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
